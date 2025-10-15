@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda HP</title>
+
+  <!-- ✅ Favicon para la pestaña -->
+  <link rel="icon" href="img/hp.png" type="image/png">
+
+  <style>
+    .btn {
+      background: #0f172a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1.2rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #1e293b;
+    }
+
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background-color: #f3f4f6;
+      margin: 0;
+      color: #0f172a;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* ✅ Contenedor del logo y título */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    header img {
+      width: 40px;  /* Tamaño del logo */
+      height: auto;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    #search {
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 220px;
+    }
+
+    main {
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .card .btn {
+      background: #0f172a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem;
+      cursor: pointer;
+    }
+
+    #cartPanel {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 380px;
+      height: 100%;
+      background: white;
+      box-shadow: -2px 0 8px rgba(0,0,0,0.2);
+      transition: right 0.3s;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start; /* Ajusta el espacio entre los elementos */
+    }
+
+    #cartPanel.open {
+      right: 0;
+    }
+
+    #cartList {
+      flex: 1;
+      overflow-y: auto;
+      margin-top: 1rem;
+    }
+
+    #subtotal {
+      font-weight: bold;
+      font-size: 1.2rem;
+      text-align: right;
+      margin-top: 1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .cart-item img {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .controls button {
+      background: #0f172a;
+      color: white;
+      border: none;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Ajuste para mover el botón de compra más arriba */
+    #checkout {
+      margin-top: 1rem; /* Ajusta el espacio entre los productos y el botón */
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- ✅ Logo + nombre Tienda HP -->
+    <div class="logo-container">
+      <img src="img/hp.png" alt="Logo Tienda HP" />
+      <h1>🛒 Tienda HP</h1>
+    </div>
+
+    <!-- ✅ Barra de búsqueda y botón del carrito -->
+    <input type="text" id="search" placeholder="Buscar producto...">
+    <button id="openCart">Carrito (0)</button>
+  </header>
+
+  <main id="products"></main>
+
+  <aside id="cartPanel" aria-hidden="true">
+    <button id="closeCart" style="align-self:flex-end;">Cerrar ✖</button>
+    <h2>Tu carrito</h2>
+    <div id="cartList"></div>
+    <div id="subtotal">S/ 0.00</div>
+    <!-- Botón Finalizar compra con margen ajustado -->
+    <button id="checkout" class="btn" style="margin-top:1rem;">Finalizar compra</button>
+  </aside>
+
+  <!-- ✅ Scripts -->
+  <script src="main.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

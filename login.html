@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - Tienda HP</title>
+
+  <!-- ✅ Logo en la pestaña -->
+  <link rel="icon" type="image/png" href="img/hp.png">
+
+  <style>
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background-color: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    form {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      width: 300px;
+      text-align: center;
+    }
+
+    img {
+      width: 80px;
+      margin: 0 auto 1rem auto;
+      display: block;
+    }
+
+    h2 {
+      margin: 0;
+      color: #004aad;
+    }
+
+    input {
+      padding: 0.6rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #004aad;
+      color: white;
+      border: none;
+      padding: 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #00327d;
+    }
+  </style>
+</head>
+
+<body>
+  <form id="loginForm">
+    <!-- ✅ Logo visible en la parte superior -->
+    <img src="img/hp.png" alt="Logo HP">
+
+    <h2>Iniciar sesión</h2>
+    <input type="text" id="username" placeholder="Nombre de usuario" required />
+    <input type="password" id="password" placeholder="Contraseña" required />
+    <button type="submit">Entrar</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('loginForm');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!username) {
+        alert('Por favor ingresa un nombre de usuario');
+        return;
+      }
+      if (!password) {
+        alert('Por favor ingresa una contraseña');
+        return;
+      }
+
+      // Aquí puedes agregar validación real (por ahora, solo simula el login)
+      localStorage.setItem('usuario', username);
+      window.location.href = 'index.html'; // Regresa a la página principal
+    });
+  </script>
+</body>
+</html>
